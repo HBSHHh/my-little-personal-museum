@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>hbs</title>
+<link rel="stylesheet" href="styie-1.css">
+</head>
+
+<body>
+
+  <div class="clock" id="clock"></div>
+
+<div class="desktop-icon" onclick="openArchive()">
+  <img src="ijij.png" class="icon-img">
+  <span>Weird Archive</span>
+</div>
+<div class="dev-badge">Site is being updated frequently v5.1 </div>
+<div class="cursor-dot"></div>
+<div class="cursor-trail"></div>
+<div class="crt"></div>
+<div class="vhs-glitch"></div>
+<img id="som" src="واحد يرقص.gif" alt="">
+<div class="music-btn" id="musicBtn">▶</div>
+<audio id="bgMusic" loop autoplay>
+  <source src="01 The Descent.mp3" type="audio/mpeg">
+  
+<img src="thing.jpg" alt="">
+
+
+
+</audio>
+<div class="window" id="window">
+  <h3>welcome</h3>
+  <p>Welcome to my little personal museum</p>
+</div>
+<div class="menu" id="menu">
+  <div onclick="openWindow('about')">Me</div>
+  <div onclick="openWindow('interests')">Interests</div>
+  <div onclick="openWindow('music')">Music</div>
+  <div onclick="openWindow('other')">Sites I Like</div>
+</div>
+
+<div class="taskbar">
+  <div class="start-btn" onclick="toggleMenu()">Something</div>
+</div>
+
+
+<div id="archiveWindow" class="archive-window">
+  <div class="archive-header">
+    Weird Archive
+    <span onclick="closeArchive()">X</span>
+  </div>
+
+  <div class="archive-body">
+
+    <img src="kkjjnngg.jpg" class="scatter img1">
+    <img src="ookkiijj.jpg" class="scatter img2">
+    <img src="pppp.jpg" class="scatter img3">
+    <img src="jjhhggtt.jpg" class="scatter img4">
+    <img src="ffrrggdd.jpg" class="scatter img5">
+
+  </div>
+</div>
+
+
+
+
+<script>const archiveWindow = document.getElementById("archiveWindow");
+
+function openArchive() {
+  archiveWindow.style.display = "block";
+}
+
+function closeArchive() {
+  archiveWindow.style.display = "none";
+}
+
+
+let isDragging = false;
+let offsetX, offsetY;
+
+const header = document.querySelector(".archive-header");
+
+header.addEventListener("mousedown", (e) => {
+  isDragging = true;
+  offsetX = e.clientX - archiveWindow.offsetLeft;
+  offsetY = e.clientY - archiveWindow.offsetTop;
+});
+
+document.addEventListener("mousemove", (e) => {
+  if (isDragging) {
+    archiveWindow.style.left = e.clientX - offsetX + "px";
+    archiveWindow.style.top = e.clientY - offsetY + "px";
+  }
+});
+
+document.addEventListener("mouseup", () => {
+  isDragging = false;
+});</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+  function updateClock() {
+    const now = new Date();
+
+    let hours = now.getHours();
+    const minutes = now.getMinutes().toString().padStart(2, "0");
+    const seconds = now.getSeconds().toString().padStart(2, "0");
+
+    const ampm = hours >= 12 ? "PM" : "AM";
+    hours = hours % 12;
+    hours = hours ? hours : 12;
+
+    document.getElementById("clock").textContent =
+      hours + ":" + minutes + ":" + seconds + " " + ampm;
+  }
+
+  updateClock();
+  setInterval(updateClock, 1000);
+
+});
+</script>
+
+
+
+
+
+<script>
+const dot = document.querySelector(".cursor-dot");
+const trail = document.querySelector(".cursor-trail");
+
+let mouseX = 0;
+let mouseY = 0;
+let trailX = 0;
+let trailY = 0;
+
+document.addEventListener("mousemove", (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+
+  dot.style.left = mouseX + "px";
+  dot.style.top = mouseY + "px";
+});
+
+function animate() {
+  trailX += (mouseX - trailX) * 0.15;
+  trailY += (mouseY - trailY) * 0.15;
+
+  trail.style.left = trailX + "px";
+  trail.style.top = trailY + "px";
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+animate();
+
+const musicBtn = document.getElementById("musicBtn");
+const music = document.getElementById("bgMusic");
+
+musicBtn.addEventListener("click", () => {
+  if (music.paused) {
+    music.play();
+    musicBtn.textContent = "⏸";
+    musicBtn.classList.add("playing");
+  } else {
+    music.pause();
+    musicBtn.textContent = "▶";
+    musicBtn.classList.remove("playing");
+  }
+});
+
+function toggleMenu() {
+  let menu = document.getElementById("menu");
+  menu.style.display = (menu.style.display === "block") ? "none" : "block";
+}
+
+function openWindow(type) {
+  let win = document.getElementById("window");
+
+   if (type === "about") {
+  win.innerHTML = `
+    <h3>me</h3>
+    <p>
+
+
+
+     Hi, I'm Hamad, or HBS. I'm a random person—not everything appeals to me, and my taste is kind of weird, whether in music, games, or other things. I learned the basics of making indie web projects a couple of months ago, but I was lacking ideas until I found a reference. Anyway, I started many times and tried a lot of things, and this is what I ended up with in the end. I came here to share my random, stupid taste and ideas—enjoy!
+     <img id="hhgg" src="hhhsf.gif" alt="">
+    </p>
+  `;
+}
+
+  if (type === "interests") {
+  win.innerHTML = `
+    <h3>interests</h3>
+    <p>
+     Will be updated in the future
+
+    </p>
+  `;
+}
+
+  if (type === "music") {
+  win.innerHTML = `
+    <h3>music</h3>
+    <p>
+     <p>These are my favorite albums</P>
+      <p>
+<img id="lab" src="lab jams.jpg" alt="">
+<img id="prain" src="prainsoup.jpg" alt="">
+     <img id="fried" src="fried.jpg" alt="">
+     </p>
+     <P>
+     <img id="rec" src="rec room.png" alt="">
+     <img id="self" src="self trepanation videos.jpg" alt="">
+     <img id="scott" src="scott pilgrlm.jpg" alt="">
+     </p>
+     <p>
+     <img id="in" src="in excellent order.jpg" alt="">
+     <img id="brek" src="1234.jpg" alt="">
+     <img id="tr" src="trick.jpg" alt="">
+     </P>
+     <p id="rrr">this is  All</P>
+
+
+
+
+
+
+</a>
+    </p>
+  `;
+}
+
+ if (type === "other") {
+  win.innerHTML = `
+    <h3>sites i like</h3>
+    <p>
+     <p></p>
+      <img src="thing.jpg-2.png" alt="">
+     <a href="https://oudkee.neocities.org/" target="_blank"><img src="https://oudkee.neocities.org/sitewide/corner.gif"></a>
+     <a href="https://bazzamn.com/">
+<img src="https://github.com/Hokkorei/Hokkorei-s-website/blob/main/F%20pixle/bazzamn.logo.gif?raw=true" alt="">
+</a>
+<a href="https://nedvedsed.com/">
+<img src="nvs.png" alt="">
+</a>
+
+    </p>
+  `;
+}
+}
+
+</script>
+
+</body>
+</html>
